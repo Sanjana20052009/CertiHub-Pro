@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CertiHub Pro - Next-Gen Microsoft Certification Hub</title>
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-theme">
+
+  <!-- Ambient Glow Background Canvas Elements -->
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+
+  <!-- Navigation Bar -->
+  <header class="glass-header">
+    <div class="brand float-soft">
+      <div class="brand-icon-wrapper">
+        <i data-lucide="graduation-cap" class="brand-icon"></i>
+      </div>
+      <span>CertiHub <span class="brand-badge">PRO</span></span>
+    </div>
+
+    <!-- Center Microsoft Logo -->
+    <div class="ms-logo-container float-soft-delayed">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/9/96/Microsoft_logo_%282012%29.svg" alt="Microsoft Logo" class="ms-logo">
+      <span class="ms-partner-text">Official Learning Tracks</span>
+    </div>
+
+    <div class="nav-right">
+      <!-- Theme Toggle -->
+      <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Toggle Theme">
+        <i data-lucide="moon" id="themeIcon"></i>
+      </button>
+
+      <div class="nav-links">
+        <button class="nav-btn active" id="btn-home" onclick="switchTab('home')">Home</button>
+        <button class="nav-btn" id="btn-path" onclick="switchTab('path')">Learning Path</button>
+        <button class="nav-btn" id="btn-leaderboard" onclick="switchTab('leaderboard')">Leaderboard</button>
+        <button class="nav-btn" id="btn-account" onclick="switchTab('account')">Account</button>
+      </div>
+      
+      <!-- User Avatar -->
+      <div class="user-avatar-right" id="headerUserAvatar" onclick="switchTab('account')" title="Account Center">?</div>
+    </div>
+  </header>
+
+  <!-- HOME TAB VIEW -->
+  <main id="tab-home" class="tab-content active-tab">
+    <div class="hero-container float-soft">
+      <div class="hero-content">
+        <div class="hero-pill-badge">
+          <span class="pulse-dot"></span> 100% Free Official Microsoft Voucher Tracks
+        </div>
+        <h1>Master Cloud, AI & Security.<br><span class="gradient-text">Level Up Your Career.</span></h1>
+        <p>Prepare for official, industry-recognized Microsoft certification paths with dynamic study tracking, AI time estimation, and real-time competency analytics.</p>
+        
+        <div class="quote-box float-soft-delayed">
+          <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=100&auto=format&fit=crop&q=80" alt="Brian Tracy" class="quote-avatar">
+          <div class="quote-text">
+            <p>"Continuous learning is the minimum requirement for success in any field."</p>
+            <span>- Brian Tracy</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-container">
+      <h2 class="section-title">Explore Learning Domains</h2>
+      <div class="tracks-grid">
+        
+        <div class="track-card float-hover" onclick="selectDomainAndGoToPath('cloud')">
+          <div class="card-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=500&auto=format&fit=crop&q=80" class="card-banner-img" alt="Cloud">
+            <div class="card-overlay"></div>
+            <div class="track-icon icon-cloud float-soft"><i data-lucide="cloud"></i></div>
+          </div>
+          <div class="card-body">
+            <h3>Cloud Computing</h3>
+            <p>Master Azure architecture, administration, virtual networks, and cloud security governance.</p>
+            <div class="card-footer-meta">
+              <span>3 Certifications</span>
+              <span class="arrow-icon">→</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="track-card float-hover" onclick="selectDomainAndGoToPath('ai')">
+          <div class="card-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=500&auto=format&fit=crop&q=80" class="card-banner-img" alt="AI">
+            <div class="card-overlay"></div>
+            <div class="track-icon icon-ai float-soft-delayed"><i data-lucide="cpu"></i></div>
+          </div>
+          <div class="card-body">
+            <h3>AI & Data Science</h3>
+            <p>Build enterprise computer vision, NLP models, generative AI apps, and machine learning pipelines.</p>
+            <div class="card-footer-meta">
+              <span>3 Certifications</span>
+              <span class="arrow-icon">→</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="track-card float-hover" onclick="selectDomainAndGoToPath('security')">
+          <div class="card-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?w=500&auto=format&fit=crop&q=80" class="card-banner-img" alt="Security">
+            <div class="card-overlay"></div>
+            <div class="track-icon icon-security float-soft"><i data-lucide="shield-check"></i></div>
+          </div>
+          <div class="card-body">
+            <h3>Security & Compliance</h3>
+            <p>Protect identities, safeguard cloud infrastructure, and orchestrate automated SIEM operations.</p>
+            <div class="card-footer-meta">
+              <span>2 Certifications</span>
+              <span class="arrow-icon">→</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="track-card float-hover" onclick="selectDomainAndGoToPath('devops')">
+          <div class="card-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=500&auto=format&fit=crop&q=80" class="card-banner-img" alt="DevOps">
+            <div class="card-overlay"></div>
+            <div class="track-icon icon-devops float-soft-delayed"><i data-lucide="code-2"></i></div>
+          </div>
+          <div class="card-body">
+            <h3>DevOps & Engineering</h3>
+            <p>Design end-to-end CI/CD automation pipelines, manage code repositories, and containerize apps.</p>
+            <div class="card-footer-meta">
+              <span>2 Certifications</span>
+              <span class="arrow-icon">→</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- LEARNING PATH TAB VIEW -->
+  <main id="tab-path" class="tab-content">
+    <div class="content-container" style="padding-top: 24px;">
+      
+      <!-- Filter Controls -->
+      <div class="filter-control-bar glass-card float-soft">
+        <div class="control-group">
+          <label for="goalSelect"><strong>Domain:</strong></label>
+          <select id="goalSelect" onchange="changeDomain(this.value)">
+            <option value="cloud">Cloud Computing</option>
+            <option value="ai">AI & Data Science</option>
+            <option value="security">Security & Compliance</option>
+            <option value="devops">DevOps & Engineering</option>
+          </select>
+        </div>
+
+        <div class="control-group search-group">
+          <i data-lucide="search" class="search-icon"></i>
+          <input type="text" id="certSearchInput" placeholder="Search by keyword, code, or skill..." oninput="renderPath()">
+        </div>
+
+        <div class="control-group">
+          <label for="levelFilter"><strong>Level:</strong></label>
+          <select id="levelFilter" onchange="renderPath()">
+            <option value="all">All Levels</option>
+            <option value="Fundamentals">Fundamentals</option>
+            <option value="Associate">Associate</option>
+            <option value="Expert">Expert</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- AI Study Planner -->
+      <div class="study-planner-card glass-card float-soft-delayed">
+        <div class="planner-info">
+          <div class="planner-icon-glow">
+            <i data-lucide="sparkles"></i>
+          </div>
+          <div>
+            <h4>Smart AI Study Planner</h4>
+            <p>Customize your target study hours per week to calculate accurate completion timelines.</p>
+          </div>
+        </div>
+        <div class="planner-controls">
+          <label for="studyHoursSelect">Commitment:</label>
+          <select id="studyHoursSelect" onchange="updatePlannerEstimation()">
+            <option value="3">3 Hours / Week (Casual)</option>
+            <option value="5" selected>5 Hours / Week (Recommended)</option>
+            <option value="10">10 Hours / Week (Intensive)</option>
+          </select>
+          <span class="est-badge" id="estimatedCompletionBadge">Est. Completion: --</span>
+        </div>
+      </div>
+
+      <div class="path-section glass-card">
+        <h2 id="pathTitle" class="gradient-title">Learning Path</h2>
+        
+        <div id="aiRecommendation" class="ai-box">
+          Select a track or complete a step to receive tailored AI next-step guidance!
+        </div>
+
+        <div class="cert-list" id="certList">
+          <!-- Dynamically populated -->
+        </div>
+
+        <!-- Completion banner -->
+        <div id="freeCertContainer" class="free-cert-banner" style="display: none;">
+          <div class="banner-glow"></div>
+          <h3>🎓 Domain Completed! Claim Voucher Eligibility</h3>
+          <p>You have unlocked the required preparation steps. Click below to claim your official Microsoft exam vouchers.</p>
+          <a href="https://learn.microsoft.com/en-us/credentials/certifications/" target="_blank" class="claim-cert-btn glow-button">
+            Claim Microsoft Certification Vouchers ↗
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- LEADERBOARD TAB VIEW -->
+  <main id="tab-leaderboard" class="tab-content">
+    <div class="content-container" style="padding-top: 24px;">
+      
+      <!-- Leaderboard Header Banner -->
+      <div class="leaderboard-hero float-soft">
+        <div class="hero-left">
+          <div class="trophy-badge float-soft-delayed"><i data-lucide="trophy"></i></div>
+          <div>
+            <h2>Community Leaderboard</h2>
+            <p>Compete globally, complete certification modules, earn XP, and secure your place on the podium!</p>
+          </div>
+        </div>
+        <div class="user-rank-card" id="userRankCard">
+          <div class="rank-title">YOUR CURRENT POSITION</div>
+          <div class="rank-value" id="userRankValue">--</div>
+          <div class="rank-points" id="userRankPoints">0 XP</div>
+        </div>
+      </div>
+
+      <!-- Leaderboard Filters -->
+      <div class="filter-control-bar glass-card float-soft">
+        <div class="control-group">
+          <label for="timeframeSelect"><strong>Timeframe:</strong></label>
+          <select id="timeframeSelect" onchange="renderLeaderboard()">
+            <option value="alltime">All-Time</option>
+            <option value="monthly">This Month</option>
+            <option value="weekly">This Week</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="leaderboardDomainSelect"><strong>Domain:</strong></label>
+          <select id="leaderboardDomainSelect" onchange="renderLeaderboard()">
+            <option value="all">All Domains</option>
+            <option value="cloud">Cloud Computing</option>
+            <option value="ai">AI & Data Science</option>
+            <option value="security">Security & Compliance</option>
+            <option value="devops">DevOps & Engineering</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Top 3 Podium Displays -->
+      <div class="podium-container" id="podiumContainer">
+        <!-- Dynamically generated -->
+      </div>
+
+      <!-- Full Rankings Table or Empty State CTA Layout -->
+      <div class="leaderboard-table-card glass-card" id="leaderboardMainCard">
+        <!-- Dynamically rendered via script.js -->
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ACCOUNT & AUTH TAB VIEW -->
+  <main id="tab-account" class="tab-content">
+    <div class="content-container" style="padding-top: 24px;">
+      <div class="account-grid">
+        
+        <!-- Account Sign In / Sign Up Forms -->
+        <div class="account-card auth-card glass-card float-soft">
+          <div class="auth-tabs">
+            <button class="auth-tab-btn active" id="btn-signin" onclick="switchAuthMode('signin')">Sign In</button>
+            <button class="auth-tab-btn" id="btn-signup" onclick="switchAuthMode('signup')">Create Account</button>
+          </div>
+
+          <!-- Sign In Form -->
+          <form id="form-signin" class="auth-form active-form" onsubmit="handleAccountAuth(event, 'signin')">
+            <h3>Welcome Back</h3>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" id="signinEmail" placeholder="student@example.com" required>
+            </div>
+            <div class="form-group">
+              <label>Password</label>
+              <input type="password" id="signinPass" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="submit-btn glow-button float-hover">Sign In</button>
+          </form>
+
+          <!-- Create Account Form -->
+          <form id="form-signup" class="auth-form" onsubmit="handleAccountAuth(event, 'signup')">
+            <h3>Create Student Account</h3>
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" id="signupName" placeholder="Jane Doe" required>
+            </div>
+            <div class="form-group">
+              <label>Primary Focus Domain</label>
+              <select id="signupDomain" style="width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--card-border); background: var(--bg-color); color: var(--text-main); font-size: 0.9rem;">
+                <option value="cloud">Cloud Computing</option>
+                <option value="ai">AI & Data Science</option>
+                <option value="security">Security & Compliance</option>
+                <option value="devops">DevOps & Engineering</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" id="signupEmail" placeholder="student@example.com" required>
+            </div>
+            <div class="form-group">
+              <label>Create Password</label>
+              <input type="password" id="signupPass" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="submit-btn glow-button float-hover">Create Account & Join Leaderboard</button>
+          </form>
+        </div>
+
+        <!-- Progress Tracker & Skill Competency Radar Graph -->
+        <div class="account-card progress-card glass-card float-soft-delayed">
+          <div class="progress-header">
+            <div>
+              <h3 id="userAccountGreeting">Account Profile</h3>
+              <p class="progress-sub" id="userAccountSub">Live skill breakdown generated from completed Microsoft certifications</p>
+            </div>
+            <i data-lucide="award" class="award-icon float-soft"></i>
+          </div>
+          
+          <div class="progress-bar-wrapper">
+            <div class="progress-bar-container">
+              <div class="progress-bar" id="overallProgressBar" style="width: 0%;"></div>
+            </div>
+            <div class="progress-stats" id="progressStatsText">
+              0 / 10 Completed (0%)
+            </div>
+          </div>
+
+          <!-- SVG Skill Competency Graph -->
+          <div class="skill-graph-wrapper">
+            <h4>Skill Mastery Radar</h4>
+            <div class="radar-chart-container">
+              <svg id="skillRadarSvg" viewBox="0 0 300 300" class="radar-svg">
+                <!-- Grid Circles -->
+                <circle cx="150" cy="150" r="110" class="radar-grid" />
+                <circle cx="150" cy="150" r="80" class="radar-grid" />
+                <circle cx="150" cy="150" r="50" class="radar-grid" />
+                
+                <!-- Axis Lines -->
+                <line x1="150" y1="40" x2="150" y2="260" class="radar-axis" />
+                <line x1="40" y1="150" x2="260" y2="150" class="radar-axis" />
+                
+                <!-- Dynamic SVG polygon -->
+                <polygon id="radarPolygon" points="150,150 150,150 150,150 150,150" class="radar-area" />
+
+                <!-- Axis Labels -->
+                <text x="150" y="25" text-anchor="middle" class="radar-label">CLOUD</text>
+                <text x="275" y="155" text-anchor="start" class="radar-label">AI</text>
+                <text x="150" y="285" text-anchor="middle" class="radar-label">SECURITY</text>
+                <text x="25" y="155" text-anchor="end" class="radar-label">DEVOPS</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="domain-progress-list" id="domainProgressBreakdown">
+            <!-- Dynamically populated via script.js -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
