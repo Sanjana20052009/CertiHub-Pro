@@ -48,8 +48,10 @@
         <button class="nav-btn" id="btn-account" onclick="switchTab('account')">Account</button>
       </div>
       
-      <!-- User Avatar -->
-      <div class="user-avatar-right" id="headerUserAvatar" onclick="switchTab('account')" title="Account Center">?</div>
+      <!-- Dynamic Auth / User Avatar Area -->
+      <div id="headerAuthArea" style="display: flex; align-items: center; gap: 10px;">
+        <div class="user-avatar-right" id="headerUserAvatar" onclick="switchTab('account')" title="Account Center">?</div>
+      </div>
     </div>
   </header>
 
@@ -58,7 +60,7 @@
     <div class="hero-container float-soft">
       <div class="hero-content">
         <div class="hero-pill-badge">
-          <span class="pulse-dot"></span> 100% Free Official Microsoft Voucher Tracks
+          <span class="pulse-dot"></span> 100% Free Microsoft Voucher Tracks
         </div>
         <h1>Master Cloud, AI & Security.<br><span class="gradient-text">Level Up Your Career.</span></h1>
         <p>Prepare for official, industry-recognized Microsoft certification paths with dynamic study tracking, AI time estimation, and real-time competency analytics.</p>
@@ -285,8 +287,8 @@
     <div class="content-container" style="padding-top: 24px;">
       <div class="account-grid">
         
-        <!-- Account Sign In / Sign Up Forms -->
-        <div class="account-card auth-card glass-card float-soft">
+        <!-- Account Sign In / Sign Up Forms Container -->
+        <div class="account-card auth-card glass-card float-soft" id="authCardContainer">
           <div class="auth-tabs">
             <button class="auth-tab-btn active" id="btn-signin" onclick="switchAuthMode('signin')">Sign In</button>
             <button class="auth-tab-btn" id="btn-signup" onclick="switchAuthMode('signup')">Create Account</button>
@@ -327,8 +329,8 @@
               <input type="email" id="signupEmail" placeholder="student@example.com" required>
             </div>
             <div class="form-group">
-              <label>Create Password</label>
-              <input type="password" id="signupPass" placeholder="••••••••" required>
+              <label>Create Password (min. 6 chars)</label>
+              <input type="password" id="signupPass" placeholder="••••••••" required minlength="6">
             </div>
             <button type="submit" class="submit-btn glow-button float-hover">Create Account & Join Leaderboard</button>
           </form>
