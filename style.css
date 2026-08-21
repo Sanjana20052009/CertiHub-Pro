@@ -174,6 +174,8 @@ header.glass-header {
   position: sticky;
   top: 0;
   z-index: 100;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .brand {
@@ -224,6 +226,7 @@ header.glass-header {
   display: flex;
   align-items: center;
   gap: 14px;
+  flex-wrap: wrap;
 }
 
 .theme-toggle-btn {
@@ -253,6 +256,7 @@ header.glass-header {
   padding: 4px;
   border-radius: 12px;
   border: 1px solid var(--card-border);
+  flex-wrap: wrap;
 }
 
 .nav-btn {
@@ -420,7 +424,7 @@ header.glass-header {
   padding: 18px 24px; margin-bottom: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px;
 }
 
-.control-group { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; }
+.control-group { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; flex-wrap: wrap; }
 
 .control-group select {
   padding: 10px 14px; border-radius: 10px; border: 1px solid var(--card-border);
@@ -449,7 +453,7 @@ header.glass-header {
 .planner-info h4 { font-size: 1rem; font-weight: 800; color: var(--text-main); }
 .planner-info p { font-size: 0.82rem; color: var(--text-muted); }
 
-.planner-controls { display: flex; align-items: center; gap: 12px; font-size: 0.88rem; }
+.planner-controls { display: flex; align-items: center; gap: 12px; font-size: 0.88rem; flex-wrap: wrap; }
 
 .planner-controls select {
   padding: 8px 12px; border-radius: 8px; border: 1px solid var(--card-border);
@@ -467,7 +471,7 @@ header.glass-header {
 
 .cert-card {
   display: flex; justify-content: space-between; align-items: center; padding: 22px 26px; border-radius: 16px;
-  border: 1px solid var(--card-border); background: var(--bg-color);
+  border: 1px solid var(--card-border); background: var(--bg-color); flex-wrap: wrap; gap: 16px;
 }
 
 .cert-card.available { border-left: 6px solid var(--status-available); background: var(--card-bg); }
@@ -514,11 +518,11 @@ header.glass-header {
 .leaderboard-hero {
   background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0369a1 100%);
   border-radius: var(--border-radius); padding: 32px 40px; color: white; display: flex;
-  justify-content: space-between; align-items: center; margin-bottom: 24px;
+  justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 20px;
   box-shadow: 0 16px 32px -10px rgba(0, 0, 0, 0.3);
 }
 
-.hero-left { display: flex; align-items: center; gap: 20px; }
+.hero-left { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
 
 .trophy-badge {
   width: 60px; height: 60px; background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(12px);
@@ -594,9 +598,9 @@ header.glass-header {
 }
 
 /* Leaderboard Table */
-.leaderboard-table-card { overflow: hidden; }
+.leaderboard-table-card { overflow-x: auto; }
 
-.leaderboard-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem; }
+.leaderboard-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem; min-width: 550px; }
 
 .leaderboard-table th {
   background: var(--accent-soft); padding: 16px 24px; font-weight: 800; color: var(--text-muted); border-bottom: 1px solid var(--card-border);
@@ -666,7 +670,7 @@ header.glass-header {
 
 .radar-label { font-size: 10px; font-weight: 800; fill: var(--text-muted); }
 
-.progress-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; }
+.progress-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
 .award-icon { width: 36px; height: 36px; color: #f59e0b; }
 .progress-card h3 { font-size: 1.35rem; font-weight: 800; color: var(--text-main); }
 .progress-sub { font-size: 0.88rem; color: var(--text-muted); }
@@ -683,11 +687,10 @@ header.glass-header {
 .progress-stats { font-size: 0.95rem; font-weight: 800; color: var(--text-main); text-align: right; }
 
 .domain-progress-item {
-  display: flex; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid var(--card-border); font-size: 0.92rem; color: var(--text-main);
+  display: flex; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid var(--card-border); font-size: 0.92rem; color: var(--text-main); flex-wrap: wrap; gap: 6px;
 }
 
 @media (max-width: 900px) {
   .account-grid { grid-template-columns: 1fr; }
   .podium-container { grid-template-columns: 1fr; }
-  .ms-logo-container { display: none; }
 }
