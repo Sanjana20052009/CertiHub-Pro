@@ -20,12 +20,20 @@ const pathData = {
   ]
 };
 
-// Pure Dynamic User Engine (No pre-populated fake accounts)
-let createdAccounts = [];
-let currentUser = null;
+// State Engine with LocalStorage Synchronization
+let createdAccounts = JSON.parse(localStorage.getItem('certihub_accounts')) || [];
+let currentUser = JSON.parse(localStorage.getItem('certihub_current_user')) || null;
 let currentDomain = 'cloud';
-let completedCerts = new Set();
-let isDarkMode = false;
+let completedCerts = new Set(JSON.parse(localStorage.getItem('certihub_completed_certs')) || []);
+let isDarkMode = localStorage.getItem('certihub_dark_mode') === 'true';
+
+// Save state changes helper
+function saveState() {
+  localStorage.setItem('certihub_accounts', JSON.stringify(createdAccounts));
+  localStorage.setItem('certihub_current_user', JSON.stringify(currentUser));
+  localStorage.setItem('certihub_completed_certs', JSON.stringify(Array.from(completedCerts)));
+  localStorage.setItem('certihub_dark_mode', isDarkMode);
+}
 
 // Theme Engine
 function toggleTheme() {
@@ -38,6 +46,7 @@ function toggleTheme() {
     icon.setAttribute('data-lucide', 'moon');
   }
   lucide.createIcons();
+  saveState();
 }
 
 // Global Tab Switcher
@@ -63,14 +72,32 @@ function switchAuthMode(mode) {
   document.getElementById(`form-${mode}`).classList.add('active-form');
 }
 
-// Account Engine (Creation & Login)
+// Account Engine with Validation and LocalStorage
 function handleAccountAuth(event, mode) {
   event.preventDefault();
 
   if (mode === 'signup') {
-    const name = document.getElementById('signupName').value;
-    const email = document.getElementById('signupEmail').value;
+    const name = document.getElementById('signupName').value.trim();
+    const email = document.getElementById('signupEmail').value.trim();
+    const password = document.getElementById('signupPass').value;
     const domain = document.getElementById('signupDomain').value;
+
+    if (!name || !email || !password) {
+      alert('Please fill out all required fields.');
+      return;
+    }
+
+    if (password.length < 6) {
+      alert('Password must be at least 6 characters long.');
+      return;
+    }
+
+    const emailExists = createdAccounts.some(acc => acc.email.toLowerCase() === email.toLowerCase());
+    if (emailExists) {
+      alert('An account with this email already exists. Please sign in instead.');
+      switchAuthMode('signin');
+      return;
+    }
 
     const gradients = [
       'linear-gradient(135deg, #0284c7, #38bdf8)',
@@ -89,31 +116,122 @@ function handleAccountAuth(event, mode) {
       isCurrentUser: true
     };
 
-    // Unmark old current user flags
     createdAccounts.forEach(acc => acc.isCurrentUser = false);
-
     createdAccounts.push(newAccount);
     currentUser = newAccount;
 
-    document.getElementById('headerUserAvatar').innerText = name.charAt(0).toUpperCase();
-    alert(`Account created successfully for ${name}! You are now registered on the Leaderboard.`);
+    saveState();
+    updateHeaderAuthUI();
+    alert(`Account created successfully for ${name}! You are now signed in.`);
     switchTab('leaderboard');
 
   } else if (mode === 'signin') {
-    const email = document.getElementById('signinEmail').value;
+    const email = document.getElementById('signinEmail').value.trim();
+    const password = document.getElementById('signinPass').value;
+
+    if (!email || !password) {
+      alert('Please enter both email and password.');
+      return;
+    }
+
     const foundAcc = createdAccounts.find(a => a.email.toLowerCase() === email.toLowerCase());
 
     if (foundAcc) {
       createdAccounts.forEach(acc => acc.isCurrentUser = false);
       foundAcc.isCurrentUser = true;
       currentUser = foundAcc;
-      document.getElementById('headerUserAvatar').innerText = foundAcc.name.charAt(0).toUpperCase();
+      
+      saveState();
+      updateHeaderAuthUI();
       alert(`Welcome back, ${foundAcc.name}!`);
       switchTab('leaderboard');
     } else {
-      alert('Account not found! Please create an account using the "Create Account" tab.');
+      alert('Account not found! Please check your email or create a new student account.');
       switchAuthMode('signup');
     }
+  }
+}
+
+function signOutUser() {
+  if (currentUser) {
+    createdAccounts.forEach(acc => acc.isCurrentUser = false);
+    currentUser = null;
+    saveState();
+    updateHeaderAuthUI();
+    alert('You have been successfully signed out.');
+    switchTab('account');
+  }
+}
+
+function updateHeaderAuthUI() {
+  const headerAuthArea = document.getElementById('headerAuthArea');
+  const authCardContainer = document.getElementById('authCardContainer');
+
+  if (currentUser) {
+    headerAuthArea.innerHTML = `
+      <div class="user-avatar-right" id="headerUserAvatar" onclick="switchTab('account')" title="Account Center" style="background: ${currentUser.avatarBg};">${currentUser.name.charAt(0).toUpperCase()}</div>
+      <button onclick="signOutUser()" style="background: transparent; border: 1px solid var(--card-border); color: var(--text-main); padding: 6px 12px; border-radius: 8px; font-weight: 700; font-size: 0.8rem; cursor: pointer;">Sign Out</button>
+    `;
+
+    authCardContainer.innerHTML = `
+      <div style="text-align: center; padding: 20px;">
+        <div class="user-avatar-right" style="width: 72px; height: 72px; font-size: 1.8rem; margin: 0 auto 16px; background: ${currentUser.avatarBg};">${currentUser.name.charAt(0).toUpperCase()}</div>
+        <h3 style="font-size: 1.3rem; margin-bottom: 6px;">${currentUser.name}</h3>
+        <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 20px;">${currentUser.email}</p>
+        <span class="badge-tag" style="display: inline-block; margin-bottom: 24px;">Domain: ${currentUser.domain.toUpperCase()}</span>
+        <button onclick="signOutUser()" class="submit-btn glow-button float-hover" style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); box-shadow: 0 4px 14px rgba(239, 68, 68, 0.35);">Sign Out of Account</button>
+      </div>
+    `;
+  } else {
+    headerAuthArea.innerHTML = `
+      <div class="user-avatar-right" id="headerUserAvatar" onclick="switchTab('account')" title="Account Center">?</div>
+    `;
+
+    authCardContainer.innerHTML = `
+      <div class="auth-tabs">
+        <button class="auth-tab-btn active" id="btn-signin" onclick="switchAuthMode('signin')">Sign In</button>
+        <button class="auth-tab-btn" id="btn-signup" onclick="switchAuthMode('signup')">Create Account</button>
+      </div>
+
+      <form id="form-signin" class="auth-form active-form" onsubmit="handleAccountAuth(event, 'signin')">
+        <h3>Welcome Back</h3>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="signinEmail" placeholder="student@example.com" required>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="signinPass" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="submit-btn glow-button float-hover">Sign In</button>
+      </form>
+
+      <form id="form-signup" class="auth-form" onsubmit="handleAccountAuth(event, 'signup')">
+        <h3>Create Student Account</h3>
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="signupName" placeholder="Jane Doe" required>
+        </div>
+        <div class="form-group">
+          <label>Primary Focus Domain</label>
+          <select id="signupDomain" style="width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--card-border); background: var(--bg-color); color: var(--text-main); font-size: 0.9rem;">
+            <option value="cloud">Cloud Computing</option>
+            <option value="ai">AI & Data Science</option>
+            <option value="security">Security & Compliance</option>
+            <option value="devops">DevOps & Engineering</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="signupEmail" placeholder="student@example.com" required>
+        </div>
+        <div class="form-group">
+          <label>Create Password (min. 6 chars)</label>
+          <input type="password" id="signupPass" placeholder="••••••••" required minlength="6">
+        </div>
+        <button type="submit" class="submit-btn glow-button float-hover">Create Account & Join Leaderboard</button>
+      </form>
+    `;
   }
 }
 
@@ -206,6 +324,7 @@ function toggleCert(certId) {
   } else {
     completedCerts.add(certId);
   }
+  saveState();
   renderPath();
 }
 
@@ -233,13 +352,12 @@ function updatePlannerEstimation() {
   }
 }
 
-// Leaderboard Dynamic Engine (Handles real accounts & empty state)
+// Leaderboard Dynamic Engine
 function renderLeaderboard() {
   const domainFilter = document.getElementById('leaderboardDomainSelect')?.value || 'all';
   const leaderboardMainCard = document.getElementById('leaderboardMainCard');
   const podiumContainer = document.getElementById('podiumContainer');
 
-  // Calculate live XP for created accounts
   createdAccounts.forEach(account => {
     account.certsCompleted = completedCerts.size;
     account.xp = 250 + (completedCerts.size * 400);
@@ -249,7 +367,6 @@ function renderLeaderboard() {
     return domainFilter === 'all' || item.domain === domainFilter;
   });
 
-  // Handle Empty State (No Fake Accounts)
   if (filteredList.length === 0) {
     document.getElementById('userRankValue').innerText = "--";
     document.getElementById('userRankPoints').innerText = "0 XP";
@@ -271,10 +388,8 @@ function renderLeaderboard() {
     return;
   }
 
-  // Sort descending by XP
   filteredList.sort((a, b) => b.xp - a.xp);
 
-  // Update current logged-in user position
   const userRankIndex = filteredList.findIndex(item => item.isCurrentUser);
   if (userRankIndex !== -1) {
     document.getElementById('userRankValue').innerText = `#${userRankIndex + 1}`;
@@ -284,7 +399,6 @@ function renderLeaderboard() {
     document.getElementById('userRankPoints').innerText = "0 XP";
   }
 
-  // Render Podium
   podiumContainer.innerHTML = '';
   const top3 = filteredList.slice(0, 3);
   const podiumClasses = ['first', 'second', 'third'];
@@ -304,7 +418,6 @@ function renderLeaderboard() {
     podiumContainer.appendChild(card);
   });
 
-  // Render Table
   leaderboardMainCard.innerHTML = `
     <table class="leaderboard-table">
       <thead>
@@ -350,6 +463,9 @@ function updateAccountTracker() {
   if (currentUser) {
     document.getElementById('userAccountGreeting').innerText = `${currentUser.name}'s Profile`;
     document.getElementById('userAccountSub').innerText = `Primary Domain Focus: ${currentUser.domain.toUpperCase()}`;
+  } else {
+    document.getElementById('userAccountGreeting').innerText = `Account Profile`;
+    document.getElementById('userAccountSub').innerText = `Live skill breakdown generated from completed Microsoft certifications`;
   }
 
   let totalCerts = 0;
@@ -396,6 +512,12 @@ function updateRadarChart(scores) {
 }
 
 window.onload = () => {
+  if (isDarkMode) {
+    document.body.className = 'dark-theme';
+    const icon = document.getElementById('themeIcon');
+    if (icon) icon.setAttribute('data-lucide', 'sun');
+  }
+  updateHeaderAuthUI();
   lucide.createIcons();
   renderPath();
 };
